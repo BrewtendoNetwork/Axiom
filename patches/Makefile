@@ -1,53 +1,25 @@
-.PHONY: all clean act friends http miiverse ssl socket
+BREWURL ?= brewtendo.org
+export BREWURL
 
-all: act friends http miiverse ssl socket
+PATCHES := act friends http miiverse ssl socket
+STAGE   := build/stage
 
-act:
-	@if [ -f act/code.bin ]; then \
-		$(MAKE) -C act; \
+.PHONY: all clean stage $(PATCHES)
+
+all: $(PATCHES)
+
+stage:
+	@rm -rf $(STAGE) && mkdir -p $(STAGE)
+	@cp -r $(PATCHES) utils $(STAGE)/
+	@find $(STAGE) -name '*.s' -exec sed -i 's/@BREWURL@/$(BREWURL)/g' {} +
+
+$(PATCHES): stage
+	@if [ -f $(STAGE)/$@/code.bin ]; then \
+		$(MAKE) -C $(STAGE)/$@ && mkdir -p $@/out && cp $(STAGE)/$@/out/code.ips $@/out/; \
 	else \
-		echo "Skipping act patch: act/code.bin missing"; \
-	fi
-
-friends:
-	@if [ -f friends/code.bin ]; then \
-		$(MAKE) -C friends; \
-	else \
-		echo "Skipping friends patch: friends/code.bin missing"; \
-	fi
-
-http:
-	@if [ -f http/code.bin ]; then \
-		$(MAKE) -C http; \
-	else \
-		echo "Skipping http patch: http/code.bin missing"; \
-	fi
-
-miiverse:
-	@if [ -f miiverse/code.bin ]; then \
-		$(MAKE) -C miiverse; \
-	else \
-		echo "Skipping miiverse patch: miiverse/code.bin missing"; \
-	fi
-
-ssl:
-	@if [ -f ssl/code.bin ]; then \
-		$(MAKE) -C ssl; \
-	else \
-		echo "Skipping ssl patch: ssl/code.bin missing"; \
-	fi
-
-socket:
-	@if [ -f socket/code.bin ]; then \
-		$(MAKE) -C socket; \
-	else \
-		echo "Skipping socket patch: socket/code.bin missing"; \
+		echo "Skipping $@ patch: $@/code.bin missing"; \
 	fi
 
 clean:
-	@make -C act clean
-	@make -C friends clean
-	@make -C http clean
-	@make -C miiverse clean
-	@make -C ssl clean
-	@make -C socket clean
+	@rm -rf build
+	@for d in $(PATCHES); do rm -rf $$d/out; done

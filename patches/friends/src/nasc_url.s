@@ -7,5 +7,5 @@
 
 .org 0x1612c0
   .area 37
-    .asciiz "https://nasc.dev.brewtendo.org/ac"
+    .asciiz "https://nasc.dev.@BREWURL@/ac"
   .endarea

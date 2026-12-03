@@ -144,7 +144,7 @@ replace_function_addr equ 0x11AA70
 		.asciiz "pokemon-gl.com"
 
     replacementBrewtendo:
-		.asciiz "brewtendo.org"
+		.asciiz "@BREWURL@"
 
 	replacementPretendo:
 	    .asciiz "pretendo.cc"

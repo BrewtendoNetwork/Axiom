@@ -108,7 +108,7 @@ url_prod:
 url_test:
 	.asciiz "https://discovery.olv.pretendo.cc/v1/endpoint"
 url_dev:
-	.asciiz "https://discovery.olv.brewtendo.org/v1/endpoint"
+	.asciiz "https://discovery.olv.@BREWURL@/v1/endpoint"
 url_fallback:
 	.asciiz "https://discovery.olv.nintendo.net/v1/endpoint"
 

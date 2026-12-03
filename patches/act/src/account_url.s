@@ -41,4 +41,4 @@ set_base_account_url equ 0x10ed48
     .asciiz "https://account.pretendo.cc/v1/api/"
 .org 0x125ef8
   brewtendo_url:
-    .asciiz "https://account.brewtendo.org/v1/api/"
+    .asciiz "https://account.@BREWURL@/v1/api/"
