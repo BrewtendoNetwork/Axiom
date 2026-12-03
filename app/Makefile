@@ -33,7 +33,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 APP_TITLE       := 	Axiom
 APP_DESCRIPTION := 	Axiom
-APP_AUTHOR	:=	By thom5582 and andrea__2209
+APP_AUTHOR	:=	By Selimgozel1, thom5582 and andrea__2209
 TARGET		:=	axiom
 BUILD		:=	build
 SOURCES		:=	source source/states source/sysmodules
@@ -53,8 +53,8 @@ LOGO 	  := meta/logoTEST.bin
 VERSION_HEADER = version.hpp
 
 VERSION_MAJOR := 0
-VERSION_MINOR := 9
-VERSION_MICRO := 11
+VERSION_MINOR := 12
+VERSION_MICRO := 30
 
 
 #GFXBUILD	:=	$(ROMFS)/gfx
